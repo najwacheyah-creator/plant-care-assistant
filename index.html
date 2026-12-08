@@ -7,7 +7,6 @@
   <title>My Botanical Journal</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <div class="container">
 
@@ -27,39 +26,48 @@
     </div>
 
     <div class="section">
-      <h2>My Plant Collection</h2>
+      <h2>Add a New Plant</h2>
 
       <form id="plantForm">
 
-        <label>Common Name</label><br>
+        <label>Common Name</label>
         <input type="text" id="commonName"
           placeholder="e.g. Monstera" required>
-        <br><br>
 
-        <label>Scientific Name</label><br>
+        <label>Scientific Name</label>
         <input type="text" id="scientificName"
           placeholder="e.g. Monstera deliciosa">
-        <br><br>
 
-        <label>Plant Family</label><br>
+        <label>Plant Family</label>
         <input type="text" id="family"
           placeholder="e.g. Araceae">
-        <br><br>
 
-        <label>Genus</label><br>
+        <label>Genus</label>
         <input type="text" id="genus"
           placeholder="e.g. Monstera">
-        <br><br>
 
-        <label>Watering Information</label><br>
+        <label>Date Acquired</label>
+        <input type="date" id="dateAcquired">
+
+        <label>Plant Location</label>
+        <input type="text" id="location"
+          placeholder="e.g. Living room, balcony">
+
+        <label>Growing Medium</label>
+        <input type="text" id="medium"
+          placeholder="e.g. Cocopeat, perlite and soil">
+
+        <label>Watering Information</label>
         <input type="text" id="watering"
           placeholder="Optional information">
-        <br><br>
 
-        <label>Light Conditions</label><br>
+        <label>Light Conditions</label>
         <input type="text" id="light"
           placeholder="e.g. Bright indirect light">
-        <br><br>
+
+        <label>Personal Notes</label>
+        <textarea id="notes"
+          placeholder="Write your observations or personal notes..."></textarea>
 
         <button type="submit">Add to My Collection</button>
 
@@ -67,10 +75,10 @@
 
       <hr>
 
+      <h2>My Plant Collection</h2>
       <div id="plantList">
         <p>No plants recorded yet.</p>
       </div>
-
     </div>
 
     <footer>
