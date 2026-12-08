@@ -1,64 +1,133 @@
 
-// Plant Care Assistant
+// ==================================
+// PLANT CARE ASSISTANT
+// Botanical Plant Profile System
+// ==================================
 
-const plantInput = document.getElementById("plantInput");
-const addButton = document.getElementById("addButton");
+// Get HTML elements
+const plantForm = document.getElementById("plantForm");
 const plantList = document.getElementById("plantList");
 
-// Load saved plants
+// Load saved plant profiles
 let plants = JSON.parse(
   localStorage.getItem("myPlants") || "[]"
 );
 
-// Display plants
-function displayPlants() {
-  plantList.innerHTML = "";
-
-  plants.forEach((plant, index) => {
-    const card = document.createElement("div");
-    card.className = "plant-card";
-
-    const name = document.createElement("h3");
-    name.textContent = "🌿 " + plant;
-
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
-
-    deleteButton.addEventListener("click", () => {
-      plants.splice(index, 1);
-      savePlants();
-    });
-
-    card.appendChild(name);
-    card.appendChild(deleteButton);
-    plantList.appendChild(card);
-  });
-}
-
-// Save plants
+// Save plants to browser
 function savePlants() {
   localStorage.setItem(
     "myPlants",
     JSON.stringify(plants)
   );
-
-  displayPlants();
 }
 
-// Add a new plant
-addButton.addEventListener("click", () => {
-  const plantName = plantInput.value.trim();
+// Display plant profiles
+function displayPlants() {
 
-  if (plantName === "") {
+  plantList.innerHTML = "";
+
+  if (plants.length === 0) {
+    plantList.textContent = "No plants recorded yet.";
+    return;
+  }
+
+  plants.forEach((plant, index) => {
+
+    const card = document.createElement("div");
+    card.className = "plant-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "🌿 " + plant.commonName;
+
+    const scientific = document.createElement("p");
+    scientific.textContent =
+      "Scientific name: " +
+      (plant.scientificName || "Not recorded");
+
+    const family = document.createElement("p");
+    family.textContent =
+      "Family: " + (plant.family || "Not recorded");
+
+    const genus = document.createElement("p");
+    genus.textContent =
+      "Genus: " + (plant.genus || "Not recorded");
+
+    const watering = document.createElement("p");
+    watering.textContent =
+      "Watering: " + (plant.watering || "Not recorded");
+
+    const light = document.createElement("p");
+    light.textContent =
+      "Light: " + (plant.light || "Not recorded");
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete Profile";
+
+    deleteButton.addEventListener("click", () => {
+
+      const confirmation = confirm(
+        "Are you sure you want to delete this plant?"
+      );
+
+      if (confirmation) {
+        plants.splice(index, 1);
+        savePlants();
+        displayPlants();
+      }
+
+    });
+
+    card.appendChild(title);
+    card.appendChild(scientific);
+    card.appendChild(family);
+    card.appendChild(genus);
+    card.appendChild(watering);
+    card.appendChild(light);
+    card.appendChild(deleteButton);
+
+    plantList.appendChild(card);
+
+  });
+
+}
+
+// Add new plant profile
+plantForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const newPlant = {
+
+    commonName: document.getElementById("commonName").value.trim(),
+
+    scientificName: document.getElementById("scientificName").value.trim(),
+
+    family: document.getElementById("family").value.trim(),
+
+    genus: document.getElementById("genus").value.trim(),
+
+    watering: document.getElementById("watering").value.trim(),
+
+    light: document.getElementById("light").value.trim()
+
+  };
+
+  if (!newPlant.commonName) {
     alert("Please enter a plant name.");
     return;
   }
 
-  plants.push(plantName);
+  plants.push(newPlant);
 
-  plantInput.value = "";
   savePlants();
+
+  displayPlants();
+
+  plantForm.reset();
+
+  alert("Plant profile saved successfully!");
+
 });
 
-// Initial display
+// Show existing plants when application opens
 displayPlants();
