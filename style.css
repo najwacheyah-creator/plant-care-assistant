@@ -79,3 +79,40 @@ button:hover {
 .plant-card button {
   background: #b66b62;
 }
+
+/* Plant Profile Form */
+
+form label {
+  font-weight: bold;
+  color: #354b3b;
+}
+
+form input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #ccd8ca;
+  border-radius: 8px;
+}
+
+.plant-card {
+  background: #f0f4eb;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 15px;
+  border-left: 4px solid #58775d;
+}
+
+.plant-card h3 {
+  color: #354b3b;
+}
+
+.plant-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.plant-card button {
+  background: #b66b62;
+  margin-top: 10px;
+}
