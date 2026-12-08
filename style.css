@@ -1,0 +1,54 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5ed;
+  color: #354b3b;
+  padding: 35px 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+header {
+  background: #dce8d8;
+  padding: 30px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #657866;
+}
+
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.plant-card {
+  background: #f0f4eb;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #829083;
+  padding: 20px;
+}
