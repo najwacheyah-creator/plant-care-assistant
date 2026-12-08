@@ -13,26 +13,59 @@
 
     <header>
       <h1>🌱 Plant Care Assistant</h1>
-      <p class="subtitle">Your personal plant care companion.</p>
+      <p class="subtitle">Your personal botanical collection manager.</p>
     </header>
 
     <div class="section">
-      <h2>Welcome to Your Garden</h2>
-      <p>Keep your plants healthy and happy.</p>
+      <h2>My Botanical Garden</h2>
+      <p>Record, organise and monitor your plant collection.</p>
+    </div>
+
+    <div class="section">
+      <h2>+ Add New Plant</h2>
+
+      <form id="plantForm">
+
+        <label>Common Name</label><br>
+        <input type="text" id="commonName"
+          placeholder="e.g. Monstera" required>
+        <br><br>
+
+        <label>Scientific Name</label><br>
+        <input type="text" id="scientificName"
+          placeholder="e.g. Monstera deliciosa">
+        <br><br>
+
+        <label>Plant Family</label><br>
+        <input type="text" id="family"
+          placeholder="e.g. Araceae">
+        <br><br>
+
+        <label>Genus</label><br>
+        <input type="text" id="genus"
+          placeholder="e.g. Monstera">
+        <br><br>
+
+        <label>Watering Requirement</label><br>
+        <input type="text" id="watering"
+          placeholder="e.g. Water when substrate dries">
+        <br><br>
+
+        <label>Light Requirement</label><br>
+        <input type="text" id="light"
+          placeholder="e.g. Bright indirect light">
+        <br><br>
+
+        <button type="submit">Save Plant Profile</button>
+
+      </form>
     </div>
 
     <div class="section">
       <h2>My Plant Collection</h2>
-
-      <input
-        type="text"
-        id="plantInput"
-        placeholder="Enter plant name..."
-      >
-
-      <button id="addButton">Add Plant</button>
-
-      <div id="plantList"></div>
+      <div id="plantList">
+        <p>No plants recorded yet.</p>
+      </div>
     </div>
 
     <footer>
