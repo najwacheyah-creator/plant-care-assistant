@@ -52,3 +52,30 @@ footer {
   color: #829083;
   padding: 20px;
 }
+
+
+input {
+  padding: 12px;
+  border: 1px solid #ccd8ca;
+  border-radius: 8px;
+  width: 65%;
+  margin-top: 10px;
+}
+
+button {
+  padding: 12px 18px;
+  background: #58775d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #3e5d44;
+}
+
+.plant-card button {
+  background: #b66b62;
+}
