@@ -1,133 +1,92 @@
 
-// ==================================
-// PLANT CARE ASSISTANT
-// Botanical Plant Profile System
-// ==================================
-
-// Get HTML elements
 const plantForm = document.getElementById("plantForm");
 const plantList = document.getElementById("plantList");
 
-// Load saved plant profiles
-let plants = JSON.parse(
-  localStorage.getItem("myPlants") || "[]"
-);
+// Retrieve existing plant records from browser storage
+let plants = JSON.parse(localStorage.getItem("myPlants")) || [];
 
-// Save plants to browser
+// Save plant records
 function savePlants() {
-  localStorage.setItem(
-    "myPlants",
-    JSON.stringify(plants)
-  );
+  localStorage.setItem("myPlants", JSON.stringify(plants));
 }
 
-// Display plant profiles
+// Display plant collection
 function displayPlants() {
-
   plantList.innerHTML = "";
 
   if (plants.length === 0) {
-    plantList.textContent = "No plants recorded yet.";
+    const message = document.createElement("p");
+    message.textContent = "No plants recorded yet.";
+    plantList.appendChild(message);
     return;
   }
 
   plants.forEach((plant, index) => {
-
     const card = document.createElement("div");
     card.className = "plant-card";
 
     const title = document.createElement("h3");
-    title.textContent = "🌿 " + plant.commonName;
+    title.textContent = plant.commonName || "Unnamed Plant";
+    card.appendChild(title);
 
-    const scientific = document.createElement("p");
-    scientific.textContent =
-      "Scientific name: " +
-      (plant.scientificName || "Not recorded");
+    const fields = [
+      ["Scientific Name", plant.scientificName],
+      ["Family", plant.family],
+      ["Genus", plant.genus],
+      ["Date Acquired", plant.dateAcquired],
+      ["Location", plant.location],
+      ["Growing Medium", plant.medium],
+      ["Watering", plant.watering],
+      ["Light Conditions", plant.light],
+      ["Personal Notes", plant.notes]
+    ];
 
-    const family = document.createElement("p");
-    family.textContent =
-      "Family: " + (plant.family || "Not recorded");
-
-    const genus = document.createElement("p");
-    genus.textContent =
-      "Genus: " + (plant.genus || "Not recorded");
-
-    const watering = document.createElement("p");
-    watering.textContent =
-      "Watering: " + (plant.watering || "Not recorded");
-
-    const light = document.createElement("p");
-    light.textContent =
-      "Light: " + (plant.light || "Not recorded");
-
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete Profile";
-
-    deleteButton.addEventListener("click", () => {
-
-      const confirmation = confirm(
-        "Are you sure you want to delete this plant?"
-      );
-
-      if (confirmation) {
-        plants.splice(index, 1);
-        savePlants();
-        displayPlants();
+    fields.forEach(([label, value]) => {
+      if (value) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = `${label}: ${value}`;
+        card.appendChild(paragraph);
       }
-
     });
 
-    card.appendChild(title);
-    card.appendChild(scientific);
-    card.appendChild(family);
-    card.appendChild(genus);
-    card.appendChild(watering);
-    card.appendChild(light);
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete Plant";
+
+    deleteButton.addEventListener("click", () => {
+      plants.splice(index, 1);
+      savePlants();
+      displayPlants();
+    });
+
     card.appendChild(deleteButton);
-
     plantList.appendChild(card);
-
   });
-
 }
 
-// Add new plant profile
+// Add a new plant
 plantForm.addEventListener("submit", function(event) {
-
   event.preventDefault();
 
   const newPlant = {
-
     commonName: document.getElementById("commonName").value.trim(),
-
     scientificName: document.getElementById("scientificName").value.trim(),
-
     family: document.getElementById("family").value.trim(),
-
     genus: document.getElementById("genus").value.trim(),
-
+    dateAcquired: document.getElementById("dateAcquired").value,
+    location: document.getElementById("location").value.trim(),
+    medium: document.getElementById("medium").value.trim(),
     watering: document.getElementById("watering").value.trim(),
-
-    light: document.getElementById("light").value.trim()
-
+    light: document.getElementById("light").value.trim(),
+    notes: document.getElementById("notes").value.trim()
   };
-
-  if (!newPlant.commonName) {
-    alert("Please enter a plant name.");
-    return;
-  }
 
   plants.push(newPlant);
 
   savePlants();
-
   displayPlants();
 
   plantForm.reset();
-
-  alert("Plant profile saved successfully!");
-
 });
 
-// Show existing plants when application opens
+// Display existing records when the website opens
 displayPlants();
